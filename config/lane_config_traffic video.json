@@ -1,0 +1,27 @@
+{
+    "video_source": "videos\\traffic video.mp4",
+    "timestamp": "2025-10-31 21:21:24",
+    "frame_dimensions": {
+        "width": 768,
+        "height": 432
+    },
+    "lane_points": [
+        [
+            231,
+            236
+        ],
+        [
+            331,
+            226
+        ],
+        [
+            449,
+            323
+        ],
+        [
+            265,
+            346
+        ]
+    ],
+    "num_points": 4
+}

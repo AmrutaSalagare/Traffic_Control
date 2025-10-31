@@ -168,8 +168,14 @@ class DetectionStreamingRunner:
 
             # Create detector with appropriate configuration
             logger.info(f"Creating detector with kwargs: {detector_kwargs}")
-            self.detector = ONNXTrafficDetector(**detector_kwargs)
-            logger.info("✅ Detector created successfully")
+            try:
+                self.detector = ONNXTrafficDetector(**detector_kwargs)
+                logger.info("✅ Detector created successfully")
+            except Exception as detector_init_error:
+                logger.error(f"🔴 CRITICAL ERROR during detector initialization: {detector_init_error}", exc_info=True)
+                import traceback
+                logger.error(f"Full traceback:\n{traceback.format_exc()}")
+                raise
 
             # Set environment variable for headless mode
             os.environ['DASHBOARD_MODE'] = '1'
@@ -222,15 +228,21 @@ class DetectionStreamingRunner:
                     sys.stdout.flush()
                     logger.debug(f"Processing frame {frame_count}...")
 
-                    sys.stdout.write(
-                        f"[FRAME_PROCESS] Calling detector.process_frame()\n")
-                    sys.stdout.flush()
-                    output_frame = self.detector.process_frame(frame)
+                    try:
+                        sys.stdout.write(
+                            f"[FRAME_PROCESS] Calling detector.process_frame()\n")
+                        sys.stdout.flush()
+                        output_frame = self.detector.process_frame(frame)
 
-                    sys.stdout.write(
-                        f"[FRAME_PROCESS] process_frame() returned successfully\n")
-                    sys.stdout.flush()
-                    logger.debug(f"Frame {frame_count} processed successfully")
+                        sys.stdout.write(
+                            f"[FRAME_PROCESS] process_frame() returned successfully\n")
+                        sys.stdout.flush()
+                        logger.debug(f"Frame {frame_count} processed successfully")
+                    except Exception as pf_error:
+                        logger.error(f"🔴 ERROR in detector.process_frame(): {pf_error}", exc_info=True)
+                        import traceback
+                        logger.error(f"process_frame() traceback:\n{traceback.format_exc()}")
+                        raise
 
                     # If process_frame returns None, skip this frame
                     if output_frame is None:

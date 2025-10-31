@@ -6,10 +6,15 @@ Handles BOTH traffic detection AND signal control in a single server.
 """
 
 # THIS MUST BE FIRST - sets up sys.path before other dashboard imports
-import setup_path  # noqa: F401 (imported but unused - needed for side effects)
+import sys
+from pathlib import Path
+
+# Add project root to path (3 levels up from this file)
+_project_root = Path(__file__).resolve().parent.parent.parent
+if str(_project_root) not in sys.path:
+    sys.path.insert(0, str(_project_root))
 
 # Standard library imports
-import sys
 import os
 
 # Set UTF-8 encoding for Windows console

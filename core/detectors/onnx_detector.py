@@ -2,6 +2,7 @@
 ONNX Runtime-based inference for optimized YOLO models
 """
 import os
+import sys
 import cv2
 import numpy as np
 import onnxruntime as ort
@@ -74,9 +75,19 @@ class ONNXYOLODetector:
                 f"Model output names: {[out.name for out in self.session.get_outputs()]}")
 
             # Warm up the model
-            print(f"Warming up model...")
-            self.warmup()
-            print(f"✅ Model warmup completed")
+            print(f"Warming up model...", flush=True)
+            sys.stdout.flush()
+            try:
+                self.warmup()
+                print(f"✅ Model warmup completed", flush=True)
+                sys.stdout.flush()
+            except Exception as warmup_error:
+                print(f"❌ ERROR during model warmup: {warmup_error}", flush=True)
+                sys.stdout.flush()
+                import traceback
+                print(f"Warmup error traceback:\n{traceback.format_exc()}", flush=True)
+                sys.stdout.flush()
+                raise
 
         except Exception as e:
             import traceback
@@ -87,9 +98,26 @@ class ONNXYOLODetector:
 
     def warmup(self):
         """Warm up the model with dummy input"""
-        dummy_input = np.zeros(
-            (1, 3, self.input_height, self.input_width), dtype=np.float32)
-        _ = self.session.run(None, {self.input_name: dummy_input})
+        try:
+            print(f"[WARMUP] Creating dummy input with shape (1, 3, {self.input_height}, {self.input_width})", flush=True)
+            sys.stdout.flush()
+            dummy_input = np.zeros(
+                (1, 3, self.input_height, self.input_width), dtype=np.float32)
+            print(f"[WARMUP] Dummy input created successfully", flush=True)
+            sys.stdout.flush()
+            
+            print(f"[WARMUP] Running model inference...", flush=True)
+            sys.stdout.flush()
+            _ = self.session.run(None, {self.input_name: dummy_input})
+            print(f"[WARMUP] Model inference completed successfully", flush=True)
+            sys.stdout.flush()
+        except Exception as e:
+            print(f"[WARMUP ERROR] Exception during warmup: {e}", flush=True)
+            sys.stdout.flush()
+            import traceback
+            print(f"[WARMUP ERROR] Traceback:\n{traceback.format_exc()}", flush=True)
+            sys.stdout.flush()
+            raise
 
     def preprocess(self, img: np.ndarray) -> Tuple[np.ndarray, float, Tuple[int, int]]:
         """
@@ -429,9 +457,19 @@ class ONNXAmbulanceDetector:
                 f"Ambulance model output names: {[out.name for out in self.session.get_outputs()]}")
 
             # Warm up the model
-            print(f"Warming up ambulance model...")
-            self.warmup()
-            print(f"✅ Ambulance model warmup completed")
+            print(f"Warming up ambulance model...", flush=True)
+            sys.stdout.flush()
+            try:
+                self.warmup()
+                print(f"✅ Ambulance model warmup completed", flush=True)
+                sys.stdout.flush()
+            except Exception as warmup_error:
+                print(f"❌ ERROR during ambulance model warmup: {warmup_error}", flush=True)
+                sys.stdout.flush()
+                import traceback
+                print(f"Ambulance warmup error traceback:\n{traceback.format_exc()}", flush=True)
+                sys.stdout.flush()
+                raise
 
         except Exception as e:
             import traceback

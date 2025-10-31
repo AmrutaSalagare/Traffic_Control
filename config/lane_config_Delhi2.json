@@ -1,26 +1,26 @@
 {
     "video_source": "videos\\Delhi2.mp4",
-    "timestamp": "2025-10-31 20:36:00",
+    "timestamp": "2025-10-31 23:46:38",
     "frame_dimensions": {
         "width": 596,
         "height": 336
     },
     "lane_points": [
         [
-            402,
-            92
+            260,
+            112
         ],
         [
-            281,
-            76
+            381,
+            116
         ],
         [
-            141,
-            299
+            309,
+            286
         ],
         [
-            338,
-            318
+            164,
+            274
         ]
     ],
     "num_points": 4

@@ -2,7 +2,7 @@
     "Delhi2.mp4": {
         "config_file": "config\\lane_config_Delhi2.json",
         "video_path": "videos\\Delhi2.mp4",
-        "last_updated": "2025-10-31 20:36:01"
+        "last_updated": "2025-10-31 23:46:39"
     },
     "Delhi.mp4": {
         "config_file": "config\\lane_config_Delhi.json",
@@ -43,5 +43,10 @@
         "config_file": "config\\lane_config_new.json",
         "video_path": "videos\\new.mp4",
         "last_updated": "2025-10-31 20:37:38"
+    },
+    "traffic video.mp4": {
+        "config_file": "config\\lane_config_traffic video.json",
+        "video_path": "videos\\traffic video.mp4",
+        "last_updated": "2025-10-31 21:21:24"
     }
 }
